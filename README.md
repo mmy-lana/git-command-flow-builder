@@ -1,75 +1,78 @@
-# React + TypeScript + Vite
+# Git Command Flow Builder 🚀
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive step-by-step wizard designed to visualize complex Git workflows in real-time. Select customized strategies for branching, committing, merging, rebasing, and pushing to see instant command console generation and live repository graph changes.
 
-Currently, two official plugins are available:
+🔗 **Live Demo:** [git-command-flow-builder.vercel.app](https://git-command-flow-builder.vercel.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🌟 Key Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+*   **Interactive Guided Sandbox:** Navigate through structured Git milestone tracks using an intuitive step-by-step setup.
+*   **Live Repository Visualizer:** Watch branches, commits, merges, and rebases form an interactive CSS/SVG layout instantly.
+*   **Dynamic Command Console:** Custom names and description values replace execution placeholders on the fly. One-click copying enabled.
+*   **Multi-Strategy Workflows:** Evaluate alternative outcomes such as Fast-Forward vs. Explicit Merges, and Standard vs. Force/Lease Pushing.
+*   **Sidebar State-Locking:** Lock blueprints safely during ongoing configurations to prevent accidental configuration breakages.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🛠️ Tech Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+*   **Core:** React 18+ & TypeScript
+*   **Styling:** Tailwind CSS v4 (First-party Vite compilation plugin)
+*   **Icons:** Lucide React
+*   **Bundler:** Vite
+*   **Deployment:** Vercel
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 📂 Project Architecture (Atomic & Domain-Driven)
 
+```text
+src/
+├── components/             # Reusable UI Primitives
+│   ├── ui/                 # Atoms (Button, Badge, Card, Input)
+│   └── common/             # Shell Layouts (Navbar, Sidebar)
+├── features/               # Domain-driven Modules
+│   └── flow-builder/
+│       ├── components/     # Feature components (FlowCanvas, TerminalPreview)
+│       ├── hooks/          # Custom calculation hooks (useGitGraph)
+│       ├── store/          # Local storage persist stores (flowStore)
+│       └── utils/          # Dynamic substitution engines (flowPresets)
+├── hooks/                  # Global shared hooks
+└── utils/                  # Global helper functions
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🚀 Getting Started
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Prerequisites
 
-```
+*   Node.js (v18 or higher)
+*   npm or pnpm
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/your-username/git-command-flow-builder.git
+   cd git-command-flow-builder
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Run the development server:
+   ```bash
+   npm run dev
+   ```
+
+4. Build for production:
+   ```bash
+   npm run build
+   ```
+
+---
