@@ -29,3 +29,18 @@ export function generateCustomGitCommands(strategy: string, options: GenerationO
       return [];
   }
 }
+
+export function replaceCommandPlaceholders(
+  commands: string[],
+  branch: string,
+  commit: string
+): string[] {
+  const sanitizedBranch = branch.trim().toLowerCase().replace(/\s+/g, '-') || 'branch-name';
+  const sanitizedCommit = commit.trim() || 'progress commit';
+
+  return commands.map(cmd =>
+    cmd
+      .replace(/{{branch}}/g, sanitizedBranch)
+      .replace(/{{commit}}/g, sanitizedCommit)
+  );
+}

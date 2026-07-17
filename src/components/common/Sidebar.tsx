@@ -11,9 +11,10 @@ interface Preset {
 interface SidebarProps {
   activePresetId: string;
   onSelectPreset: (id: string) => void;
+  disabled?: boolean;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ activePresetId, onSelectPreset }) => {
+export const Sidebar: React.FC<SidebarProps> = ({ activePresetId, onSelectPreset, disabled = false }) => {
   const presets: Preset[] = [
     { id: 'feat', name: 'Feature Branching', icon: Workflow, desc: 'Isolate experimental code securely.' },
     { id: 'hotfix', name: 'Hotfix Pipeline', icon: ShieldCheck, desc: 'Rapid patch management for production.' },
@@ -24,7 +25,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ activePresetId, onSelectPreset
     <aside className="space-y-6">
       <div className="space-y-2">
         <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Workflow Templates</h3>
-        <p className="text-xs text-slate-400">Select standard blueprints to scaffold your flow steps.</p>
+        <p className="text-xs text-slate-400">
+          {disabled ? 'Reset progress to change templates.' : 'Select standard blueprints to scaffold your flow steps.'}
+        </p>
       </div>
 
       <div className="space-y-3">
@@ -34,12 +37,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ activePresetId, onSelectPreset
           return (
             <button
               key={preset.id}
-              onClick={() => onSelectPreset(preset.id)}
+              disabled={disabled}
+              onClick={() => !disabled && onSelectPreset(preset.id)}
               className={`w-full text-left p-4 rounded-xl border transition-all flex gap-3 items-start ${
                 isActive
                   ? 'bg-slate-900 border-emerald-500/50 shadow-md shadow-emerald-950/10'
                   : 'bg-slate-900/40 border-slate-800 hover:border-slate-700 hover:bg-slate-900/60'
-              }`}
+              } ${disabled ? 'opacity-40 cursor-not-allowed hover:border-slate-800 hover:bg-slate-900/40' : ''}`}
             >
               <div className={`p-2 rounded-lg ${isActive ? 'bg-emerald-600/20 text-emerald-400' : 'bg-slate-800 text-slate-400'}`}>
                 <Icon className="w-4 h-4" />

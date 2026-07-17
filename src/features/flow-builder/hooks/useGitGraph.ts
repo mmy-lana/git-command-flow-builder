@@ -1,15 +1,30 @@
 import { useMemo } from 'react';
 import type { VisualState } from '../components/VisualGitGraph';
 
-export function useGitGraph(currentStepIdx: number, currentOption: any, customBranch: string, customCommit: string): VisualState {
+interface Commit {
+  id: string;
+  msg: string;
+  branch: string;
+  isNew?: boolean;
+}
+
+interface GitOption {
+  visualUpdate: VisualState;
+}
+
+export function useGitGraph(
+  _currentStepIdx: number,
+  currentOption: GitOption | undefined,
+  customBranch: string,
+  customCommit: string
+): VisualState {
   return useMemo(() => {
     const defaultVisual = currentOption?.visualUpdate;
     if (!defaultVisual) {
       return { currentBranch: 'main', commits: [], isMerged: false };
     }
 
-    // Adapt visualization on-the-fly depending on user configured strings
-    const updatedCommits = defaultVisual.commits.map((c: any) => {
+    const updatedCommits = defaultVisual.commits.map((c: Commit) => {
       let branch = c.branch;
       if (branch.startsWith('feature/')) branch = `feature/${customBranch}`;
       if (branch.startsWith('hotfix/')) branch = `hotfix/${customBranch}`;
@@ -29,5 +44,5 @@ export function useGitGraph(currentStepIdx: number, currentOption: any, customBr
       currentBranch: activeBranch,
       commits: updatedCommits,
     };
-  }, [currentStepIdx, currentOption, customBranch, customCommit]);
+  }, [currentOption, customBranch, customCommit]);
 }
