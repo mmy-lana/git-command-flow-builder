@@ -53,7 +53,7 @@ export const TerminalPreview: React.FC<TerminalPreviewProps> = ({
       <div className="p-4 font-mono text-sm space-y-2 select-all overflow-x-auto min-h-[100px]">
         {commands.map((cmd, idx) => (
           <div key={idx} className="flex gap-2 text-emerald-400 items-start">
-            <span className="text-slate-600 select-none">$</span>
+            <span className="text-slate-400 select-none">$</span>
             <span className="whitespace-pre">{cmd}</span>
           </div>
         ))}

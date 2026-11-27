@@ -15,7 +15,7 @@ interface CommandPanelProps {
 export const CommandPanel: React.FC<CommandPanelProps> = ({ options, selectedValue, onSelect }) => {
   return (
     <div className="space-y-3">
-      <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">Choose action strategy:</span>
+      <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Choose action strategy:</span>
       <div className="grid grid-cols-1 gap-3">
         {options.map((opt) => (
           <button

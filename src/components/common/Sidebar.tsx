@@ -24,7 +24,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ activePresetId, onSelectPreset
   return (
     <aside className="space-y-6">
       <div className="space-y-2">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Workflow Templates</h3>
+        <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400">Workflow Templates</h2>
         <p className="text-xs text-slate-400">
           {disabled ? 'Reset progress to change templates.' : 'Select standard blueprints to scaffold your flow steps.'}
         </p>
@@ -52,7 +52,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ activePresetId, onSelectPreset
                 <span className={`block font-semibold text-sm ${isActive ? 'text-white' : 'text-slate-300'}`}>
                   {preset.name}
                 </span>
-                <span className="block text-[11px] text-slate-500 mt-0.5 leading-relaxed">
+                <span className="block text-[11px] text-slate-400 mt-0.5 leading-relaxed">
                   {preset.desc}
                 </span>
               </div>
@@ -66,7 +66,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ activePresetId, onSelectPreset
           <FileCode className="w-4 h-4 text-emerald-500" />
           Best Practices
         </div>
-        <p className="text-[11px] text-slate-500 leading-relaxed">
+        <p className="text-[11px] text-slate-400 leading-relaxed">
           Always run <code className="text-slate-400">git status</code> and check for uncommitted file blocks before switching active tracks.
         </p>
       </div>

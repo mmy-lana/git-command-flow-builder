@@ -2,12 +2,17 @@
   "name": "git-command-flow-builder",
   "private": true,
   "version": "0.0.0",
+  "license": "MIT",
   "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node tests/gitCommandGenerator.unit.test.mjs && node tests/gitCommandGenerator.regression.test.mjs && node tests/mergeRebaseScenarios.test.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.25.0",

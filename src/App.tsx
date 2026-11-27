@@ -72,7 +72,7 @@ export default function App() {
                     onClick={() => setStep(idx)}
                     className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold transition-all ${
                       idx === state.currentStep
-                        ? 'bg-emerald-600 text-white font-bold ring-4 ring-emerald-950/50'
+                        ? 'bg-emerald-700 text-white font-bold ring-4 ring-emerald-950/50'
                         : idx < state.currentStep
                         ? 'bg-emerald-950 text-emerald-400 border border-emerald-800 cursor-pointer'
                         : 'bg-slate-800 text-slate-500 border border-slate-700/60 cursor-not-allowed'
@@ -151,7 +151,7 @@ export default function App() {
         </div>
       </main>
 
-      <footer className="border-t border-slate-850 py-4 px-6 text-center text-xs text-slate-500 bg-slate-900/20">
+      <footer className="border-t border-slate-850 py-4 px-6 text-center text-xs text-slate-400 bg-slate-900/20">
         <div className="max-w-7xl mx-auto">
           Git Command Flow Builder &bull; Built with modular, state-driven structures.
         </div>

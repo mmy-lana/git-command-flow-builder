@@ -49,14 +49,14 @@ src/
 
 ### Prerequisites
 
-*   Node.js (v18 or higher)
+*   Node.js `^20.19.0 || >=22.12.0` (matches the `engines` field in `package.json`; required by Vite 8)
 *   npm or pnpm
 
 ### Installation
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/git-command-flow-builder.git
+   git clone https://github.com/mmy-lana/git-command-flow-builder.git
    cd git-command-flow-builder
    ```
 
@@ -74,5 +74,16 @@ src/
    ```bash
    npm run build
    ```
+
+5. Run the test suites (template-engine unit tests + injection regression tests):
+   ```bash
+   npm test
+   ```
+
+---
+
+## 📄 License
+
+Licensed under the [MIT License](LICENSE). The `license` field in `package.json` matches (`MIT`).
 
 ---
