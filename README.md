@@ -1,12 +1,12 @@
-# Git Command Flow Builder 🚀
+# Git Command Flow Builder
 
 An interactive step-by-step wizard designed to visualize complex Git workflows in real-time. Select customized strategies for branching, committing, merging, rebasing, and pushing to see instant command console generation and live repository graph changes.
 
-🔗 **Live Demo:** [git-command-flow-builder.vercel.app](https://git-command-flow-builder.vercel.app/)
+**Live Demo:** [git-command-flow-builder.vercel.app](https://git-command-flow-builder.vercel.app/)
 
 ---
 
-## 🌟 Key Features
+## Key Features
 
 *   **Interactive Guided Sandbox:** Navigate through structured Git milestone tracks using an intuitive step-by-step setup.
 *   **Live Repository Visualizer:** Watch branches, commits, merges, and rebases form an interactive CSS/SVG layout instantly.
@@ -16,9 +16,9 @@ An interactive step-by-step wizard designed to visualize complex Git workflows i
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
-*   **Core:** React 18+ & TypeScript
+*   **Core:** React 19 & TypeScript
 *   **Styling:** Tailwind CSS v4 (First-party Vite compilation plugin)
 *   **Icons:** Lucide React
 *   **Bundler:** Vite
@@ -26,7 +26,7 @@ An interactive step-by-step wizard designed to visualize complex Git workflows i
 
 ---
 
-## 📂 Project Architecture (Atomic & Domain-Driven)
+## Project Architecture (Atomic & Domain-Driven)
 
 ```text
 src/
@@ -38,19 +38,19 @@ src/
 │       ├── components/     # Feature components (FlowCanvas, TerminalPreview)
 │       ├── hooks/          # Custom calculation hooks (useGitGraph)
 │       ├── store/          # Local storage persist stores (flowStore)
-│       └── utils/          # Dynamic substitution engines (flowPresets)
-├── hooks/                  # Global shared hooks
-└── utils/                  # Global helper functions
+│       └── utils/          # Command substitution engine (gitCommandGenerator)
+├── hooks/                  # Global shared hooks (useLocalStorage)
+└── utils/                  # Workflow presets & helpers (flowPresets, cn)
 ```
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
 *   Node.js `^20.19.0 || >=22.12.0` (matches the `engines` field in `package.json`; required by Vite 8)
-*   npm or pnpm
+*   npm (the repo ships a `package-lock.json` lockfile)
 
 ### Installation
 
@@ -80,9 +80,14 @@ src/
    npm test
    ```
 
+6. Lint the project:
+   ```bash
+   npm run lint
+   ```
+
 ---
 
-## 📄 License
+## License
 
 Licensed under the [MIT License](LICENSE). The `license` field in `package.json` matches (`MIT`).
 
